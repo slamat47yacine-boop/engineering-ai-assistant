@@ -1,0 +1,48 @@
+\documentclass[a4paper,12pt,final]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{acronym,algorithm,algorithmic,amsfonts,amsmath,amssymb,array}
+\usepackage{caption,color,colortbl,enumitem,fancyhdr,float,geometry}
+\usepackage{graphicx,hyperref,indentfirst,lmodern,longtable,makecell}
+\usepackage{mathrsfs,microtype,siunitx,tikz,titlesec,url}
+\usepackage[nottoc]{tocbibind}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\thepage}
+
+\title{Solar Inverter Design}
+\author{Yacine}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Write your abstract here.
+
+\chapter{Introduction}
+Write your introduction here.
+
+\chapter{Methodology}
+Describe your methodology and equations here:
+\begin{equation}
+  V = I \cdot R
+\end{equation}
+
+\chapter{Results and Discussion}
+Present your simulation and design results here.
+
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+Summarize your main findings here.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

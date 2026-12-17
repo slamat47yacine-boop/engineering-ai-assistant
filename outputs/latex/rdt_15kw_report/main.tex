@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{277DA1}
+\definecolor{accent}{HTML}{43AA8B}
+
+\title{\textbf{\color{primary}Four-Quadrant Dynamic Simulation Report}\\[0.5em]
+\large RDT EL Outboard 15.0 kW Marine Electric Propulsion System}
+\author{Engineering Assistant — WSL2 Automated Pipeline}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Objective}
+This report presents a four-quadrant dynamic simulation of the \textbf{Rim Drive Technology (RDT) EL Outboard 15.0 kW} electric propulsion system, combining the hydrodynamic propeller modeling methodology of Shi (2022) with the hardware operating constraints specified in the RDT Entry Level Outboard User Manual.
+
+\section{System Parameters}
+\begin{table}[h!]
+\centering
+\caption{Hardware and Hydrodynamic Simulation Parameters}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Category} & \textbf{Parameter} & \textbf{Value} \\ \midrule
+RDT 15.0 kW Motor & Nominal Power ($P_{\text{nom}}$) & 15.0 kW (48 V DC) \\
+RDT 15.0 kW Motor & Maximum Speed ($n_{\max}$) & 1,700 RPM (28.33 r/s) \\
+Controller & Current Limit & 600 A \\
+Thermal Protection & Max Temperature (PT1000) & $85^\circ\text{C}$ \\ \midrule
+Hydrodynamics & Seawater Density ($\rho$) & 1,025 kg/m$^3$ \\
+Hydrodynamics & Propeller Diameter ($D$) & 0.25 m \\
+Hydrodynamics & Wake Fraction ($\omega$) & 0.15 \\
+Vessel Model & Displacement Mass ($m$) & 1,500 kg \\
+Vessel Model & Hull Drag Coefficient ($K$) & 45.0 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mathematical Model}
+Following Shi (2022), the advance ratio is mapped to the bounded interval $J' \in [-1, 1]$ to capture four-quadrant maneuvers (including emergency reversing without singularities):
+\begin{equation}
+J' = \frac{v_p}{\sqrt{v_p^2 + n^2 D^2}}, \qquad v_p = v_s (1 - \omega)
+\end{equation}
+The thrust $P$ and torque $M$ are computed from the corrected coefficients $K_P'(J')$ and $K_M'(J')$:
+\begin{equation}
+P = K_P' \rho D^2 (v_p^2 + n^2 D^2), \qquad M = K_M' \rho D^3 (v_p^2 + n^2 D^2)
+\end{equation}
+The vessel longitudinal dynamics integrate the net force against quadratic hull resistance $R = K v_s |v_s|$.
+
+\section{Simulation Results}
+The motor followed a staged startup (0 $\rightarrow$ 600 $\rightarrow$ 1,700 RPM), steady cruise, and an emergency reversal to $-500$ RPM at $t = 70\text{ s}$.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{rdt_15kw_sim.png}
+\caption{Dynamic response of vessel speed, commanded propeller RPM, and propeller torque.}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Summary of Key Dynamic Performance Metrics}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Metric} & \textbf{Simulated Value} \\ \midrule
+Maximum Vessel Speed & 4.41 m/s (8.57 knots) \\
+Peak Thrust ($P$) & 979.2 N \\
+Peak Absolute Torque ($|M|$) & 28.76 N$\cdot$m \\
+Peak Mechanical Power & 5.12 kW (34.1\% of 15.0 kW rating) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Under the assumed 1,500 kg hull and 0.25 m rim-drive propeller configuration, the RDT 15.0 kW outboard achieves 8.57 knots while drawing a peak mechanical shaft power of 5.12 kW—leaving substantial thermal and electrical margin below the 15.0 kW / 600 A hardware limits. Future refinement should replace the approximate $K_P'(J')$ and $K_M'(J')$ curves with exact 8-order Chebyshev coefficients extracted from manufacturer open-water tests.
+
+\end{document}
