@@ -1,0 +1,27 @@
+/code web dev
+project "Expense Tracker"
+out ~/ai-system/projects/expense_tracker
+stack html, css, js, tailwind, chartjs, fastapi, sqlite
+port 8000
+use template 1
+
+define DB
+  table expenses
+    col id int pk auto
+    col title text not null
+    col amount float not null
+  end
+end
+
+shared
+  define navbar {tb} in=topbar, "Expense Tracker", icon=wallet, shadow
+end
+
+page home route=/ title="Dashboard"
+  define button {btn_add} c, blue, round, shadow, "Add expense"
+  interact {btn_add} with open {m_add}
+end
+
+page settings route=/settings title="Settings"
+  define label {lbl_s} "Preferences"
+end

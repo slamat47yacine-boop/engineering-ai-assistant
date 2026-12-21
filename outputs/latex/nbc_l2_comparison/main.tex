@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{277DA1}
+\definecolor{accent}{HTML}{43AA8B}
+
+\title{\textbf{\color{primary}Hierarchical NBC (L1/L2) vs.\ Classical PID and LQR}\\[0.5em]
+\large Structural Analysis, DC Motor Benchmark, and Monte-Carlo Robustness Report}
+\author{Yacine — 4th-year \'Electrotechnique Student, ENP Algiers \\ WSL2 Automated Pipeline}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Objective}
+This report compares the single-layer (\textbf{NBC L1}) and hierarchical two-layer (\textbf{NBC L2}) neural-based controllers against classical \textbf{PID} and \textbf{LQR} controllers on a DC motor benchmark integrated via RK4 ($T_s = 0.0005\text{ s}$, $T_{\text{end}} = 3.0\text{ s}$, $r_{\text{ref}} = 50.0\text{ rad/s}$, load step $T_L = 0.3\text{ N}\cdot\text{m}$ at $t_d = 1.5\text{ s}$).
+
+\section{Structural Comparison: PID, LQR, NBC L1, and NBC L2}
+\begin{table}[h!]
+\centering
+\caption{Architectural and theoretical comparison of the four control strategies.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Property} & \textbf{Classical PID} & \textbf{LQR} & \textbf{NBC (L1)} & \textbf{Hierarchical NBC (L2)} \\ \midrule
+Control Law & Fixed $K_p, K_i, K_d$ on $e$ & $u = -Kx$ (quadratic cost) & Adaptive PID-like neuron & L1 modulator + L2 PID neuron \\
+Model Requirement & Model-free & Linear model $(A,B)$ & Model-free / adaptive & Frozen prior $W_{\mathrm{fix}}$ + adaptive $W_{\mathrm{var}}, w, b$ \\
+Measurements & Output error $e$ & Full state $x$ (or observer) & Error features $\phi$ & $\phi$ + Layer 1 modulation features \\
+$\pm 20\%$ Plant Drift & Fixed gains degrade & Sensitive to mismatch & Online adaptation ($\eta_w, \eta_b$) & Dual-scale adaptation, $\dot{W}_{\mathrm{fix}} = 0$ \\
+Actuator Limit ($U_{\max}$) & External anti-windup & Unconstrained (needs MPC) & Sensitivity gate $\zeta(z)$ & $\zeta(z_2)$ gate + $\tanh$ saturation \\
+Stability Guarantee & Classical margins & Riccati / Lyapunov & Empirical (needs SPR) & Empirical (formal proof pending) \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Where NBC L1/L2 Aims to Outperform PID and LQR}
+\begin{itemize}
+    \item \textbf{Vs.\ PID:} Fixed PID gains force a trade-off between fast rise time, overshoot, and disturbance rejection. NBC L2 tunes $w$, $b$, and $W_{\mathrm{var}}$ online while keeping $W_{\mathrm{fix}}$ frozen, reducing nominal overshoot to $0.008\%$ with additive coupling.
+    \item \textbf{Vs.\ LQR:} LQR is optimal on the nominal linear plant but requires full state access and ignores $U_{\max}$ saturation. NBC L2 operates on output error features and respects actuator limits through $\zeta(z_2) \triangleq g'(z_2)$.
+    \item \textbf{NBC L2 vs.\ NBC L1:} Layer 1 separates a strictly frozen nominal prior ($W_{\mathrm{fix}}$, $\dot{W}_{\mathrm{fix}} = 0$) from a bounded adaptive modulator ($W_{\mathrm{var}}$ with $\tanh$).
+\end{itemize}
+
+\section{Verified NBC L2 Simulation Results (\texttt{metrics.json})}
+\subsection{Q1: Coupling Comparison (Nominal Plant)}
+\begin{table}[h!]
+\centering
+\caption{Nominal DC motor performance: Multiplicative vs.\ Additive coupling ($\sigma_1 = \tanh$, $\eta_1 = 10^{-4}$).}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Coupling} & \textbf{Composite Cost $J$} & \textbf{Overshoot (\%)} & \textbf{Load-Step Peak (rad/s)} & \textbf{$\max|\Delta W_{\mathrm{fix}}|$} \\ \midrule
+Multiplicative & 0.00199 & 0.340\% & 0.127 & $0.0 \times 10^{0}$ \\
+Additive       & 0.00199 & \textbf{0.008\%} & \textbf{0.117} & $0.0 \times 10^{0}$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2: Layer 1 Activation ($\sigma_1$) and $\eta_1$ — Monte-Carlo (50 Runs, $\pm 20\%$, Noise $= 0.2$)}
+\begin{table}[h!]
+\centering
+\caption{Monte-Carlo robustness results across 450 total simulation runs.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Success (\%)} & \textbf{Mean $J$} & \textbf{Std $J$} & \textbf{Mean $t_s$ (s)} \\ \midrule
+\texttt{linear}, $\eta_1 = 10^{-5}$ & 100.0\% & 0.00864 & 0.00641 & 0.818 \\
+\texttt{linear}, $\eta_1 = 10^{-4}$ & 100.0\% & 0.00860 & 0.00637 & 0.809 \\
+\texttt{linear}, $\eta_1 = 10^{-3}$ & 100.0\% & 0.00855 & 0.00629 & 0.827 \\ \midrule
+\texttt{tanh},   $\eta_1 = 10^{-5}$ & 100.0\% & \textbf{0.00811} & 0.00622 & 0.806 \\
+\texttt{tanh},   $\eta_1 = 10^{-4}$ & 100.0\% & \textbf{0.00811} & 0.00622 & 0.806 \\
+\texttt{tanh},   $\eta_1 = 10^{-3}$ & 100.0\% & 0.00815 & 0.00628 & \textbf{0.803} \\ \midrule
+\texttt{exp},    $\eta_1 = 10^{-5}$ & 100.0\% & 0.00950 & 0.00593 & 0.898 \\
+\texttt{exp},    $\eta_1 = 10^{-4}$ & 100.0\% & 0.00962 & 0.00620 & 0.903 \\
+\texttt{exp},    $\eta_1 = 10^{-3}$ & 100.0\% & 0.00961 & 0.00613 & 0.856 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q3: Hard-Freeze Verification}
+Across all nominal and Monte-Carlo runs, \texttt{assert wfix\_max\_drift == 0.0} passed, confirming $\dot{W}_{\mathrm{fix}} = 0$ strictly by construction.
+
+\section{Limitations and Next Steps}
+\begin{itemize}
+    \item \textbf{Missing Head-to-Head Baseline Data:} Classical PID, LQR, and NBC L1 must be simulated under the identical DC motor RK4 setup, composite cost $J$, and Monte-Carlo seed to populate quantitative comparison rows.
+    \item \textbf{Scale Redundancy:} Normalize $W_1$ or fix its scale to prevent redundant drift against Layer 2's $L_1$-normalized weights $\overline{w}_2$ and gain $K$.
+    \item \textbf{Formal Stability Proof:} Derive a closed-loop Lyapunov or passivity proof matching the rigor of LQR Riccati guarantees.
+\end{itemize}
+
+\end{document}

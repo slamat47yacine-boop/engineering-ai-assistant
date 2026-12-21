@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body class="min-h-screen flex" style="background:var(--c-bg); color:var(--c-text); font-family:var(--font-body);">
+  <aside class="w-56 p-4 border-r shrink-0" style="background:var(--c-surface); border-color:var(--c-border);">
+    <h1 class="text-lg font-bold mb-6" style="color:var(--c-primary); font-family:var(--font-heading);">Expense Tracker</h1>
+    <nav class="space-y-1">
+        <a href="/pages/home.html" class="block px-3 py-2 rounded hover:opacity-80" style="color: var(--c-text)">Home</a>
+        <a href="/pages/settings.html" class="block px-3 py-2 rounded hover:opacity-80" style="color: var(--c-text)">Settings</a>
+    </nav>
+  </aside>
+  <main class="flex-1 p-8">
+    <h2 class="text-2xl font-semibold mb-6" style="font-family:var(--font-heading);">Home</h2>
+    <div class="grid gap-4">
+      <div class="p-4 rounded-lg border" style="background:var(--c-surface); border-color:var(--c-border)"><code class="text-xs" style="color:var(--c-muted)">define button btn_add c , blue , round , shadow , Add expense</code></div>
+      <div class="p-4 rounded-lg border" style="background:var(--c-surface); border-color:var(--c-border)"><code class="text-xs" style="color:var(--c-muted)">interact btn_add with open m_add</code></div>
+    </div>
+  </main>
+  <script src="/static/js/bridge.js"></script>
+</body>
+</html>

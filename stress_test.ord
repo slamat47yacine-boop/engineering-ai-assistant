@@ -1,0 +1,28 @@
+# Full Stress Test for Order-DSL (LaTeX + Math + Control + Formatting)
+Doc{report}{AI-System Order-DSL Full Stress Test} -author={Yacine} -paper=a4 -pt=11
+BOR2 -c=blue
+Title{Order-DSL Capabilities Report}c1 -rule
+Date{today}r
+Toc
+Pg
+
+Sec{Symbolic & Numerical Math Engine}1
+Txt{Testing core algebraic, calculus, and transform orders with direct LaTeX output.}j
+Simp{(x^2 - 1)/(x - 1)} -doc
+Diff{sin(x^2) + exp(-2*x)}2 -doc
+Int{x * exp(-x)}{0,oo} -doc
+Solve{x^2 - 5*x + 6 = 0}{x} -doc
+Lap{exp(-3*t) * sin(2*t)} -doc
+Num{pi * sqrt(2)}10 -doc
+
+Hr
+Sec{Engineering Summary & Data Table}1
+Tab{Subsystem;Orders Tested;Status}//{LaTeX Core;Doc,BOR,Title,Date,Toc,Pg,Sec,Txt,Hr,Gap,List,Eq,Tab,Save,Pdf;OK}//{Math Engine;Simp,Diff,Int,Solve,Lap,Num;OK}//{Assets & Eng;Sim,Put,Pic,Collect;Ready}c -cap={Order-DSL Stress Test Matrix} -id=tab:stress
+Gap{0.5cm}
+
+Sec{Next Verification Steps}2
+List{Test Sim with physical parameters (D, w, m, K, rho)}//{Test Code, Design, and SimGen prompt-deterministic orders}//{Test Collect and Put on local asset folders}n
+
+Eq{G(s) = \frac{1}{s^2 + 2\zeta\omega_n s + \omega_n^2}} -id=eq:tf
+Save
+Pdf

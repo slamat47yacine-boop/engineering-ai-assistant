@@ -1,0 +1,47 @@
+\documentclass[a4paper,11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,listings,xcolor,enumitem}
+\graphicspath{{figs/}}
+\usepackage{tikz,eso-pic}
+\AddToShipoutPictureBG{\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=0.6pt,blue]([shift={(1.2cm,1.2cm)}]current page.south west)
+ rectangle ([shift={(-1.2cm,-1.2cm)}]current page.north east);
+\end{tikzpicture}}
+\title{Order DSL Test}
+\author{Yacine}
+\begin{document}
+
+\begin{center}{\Huge\bfseries yacine\par}\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+
+\begin{flushright}2026-12-19\end{flushright}
+
+\section{Results}
+
+hi my name is yacine \\
+i want just to say : \\
+$\omega=L\cdot G$ .
+
+
+\begin{equation}
+\omega=L\cdot G
+\label{eq:w}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Results}
+\label{tab:res}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Unit} \\
+\midrule
+Speed & 4.41 & m/s \\
+Thrust & 979.2 & N \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

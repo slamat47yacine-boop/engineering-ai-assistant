@@ -1,0 +1,60 @@
+\documentclass[a4paper,11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,listings,xcolor,enumitem}
+\graphicspath{{figs/}}
+\usepackage{tikz,eso-pic}
+\AddToShipoutPictureBG{\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=0.4pt,blue]([shift={(1.2cm,1.2cm)}]current page.south west)
+ rectangle ([shift={(-1.2cm,-1.2cm)}]current page.north east);
+\draw[line width=0.4pt,blue]([shift={(1.5cm,1.5cm)}]current page.south west)
+ rectangle ([shift={(-1.5cm,-1.5cm)}]current page.north east);
+\end{tikzpicture}}
+\title{AI-System Order-DSL Full Stress Test}
+\author{Yacine}
+\begin{document}
+
+\begin{center}{\Huge\bfseries Order-DSL Capabilities Report\par}\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+
+\begin{flushright}2026-12-19\end{flushright}
+
+\tableofcontents
+
+\newpage
+
+\section{Symbolic \& Numerical Math Engine}
+
+\begin{equation}
+x + 1
+\end{equation}
+
+\begin{equation}
+2 \left(- 2 x^{2} \sin{\left(x^{2} \right)} + \cos{\left(x^{2} \right)} + 2 e^{- 2 x}\right)
+\end{equation}
+
+\begin{equation}
+1
+\end{equation}
+
+\begin{equation}
+\left[ 2, \  3\right]
+\end{equation}
+
+\begin{equation}
+\frac{2}{\left(s + 3\right)^{2} + 4}
+\end{equation}
+
+\begin{equation}
+4.442882938
+\end{equation}
+
+\vspace{1\baselineskip}
+
+\begin{equation}
+G(s) = 1/(s^2 + 2\cdot zeta\cdot omega_n\cdot s + omega_n^2)
+\label{eq:tf}
+\end{equation}
+
+\end{document}

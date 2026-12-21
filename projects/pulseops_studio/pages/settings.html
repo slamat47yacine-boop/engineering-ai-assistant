@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseOps Studio — Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body class="min-h-screen flex" style="background:var(--c-bg); color:var(--c-text); font-family:var(--font-body);">
+  <aside class="w-56 p-4 border-r shrink-0" style="background:var(--c-surface); border-color:var(--c-border);">
+    <h1 class="text-lg font-bold mb-6" style="color:var(--c-primary); font-family:var(--font-heading);">PulseOps Studio</h1>
+    <nav class="space-y-1">
+        <a href="/pages/home.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Home</a>
+        <a href="/pages/projects.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Projects</a>
+        <a href="/pages/tasks.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Tasks</a>
+        <a href="/pages/settings.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Settings</a>
+    </nav>
+    <div class="mt-8 pt-4 border-t text-xs" style="border-color:var(--c-border); color:var(--c-muted);">
+      <a href="/docs" class="underline">API Docs (/docs)</a>
+    </div>
+  </aside>
+  <main class="flex-1 p-8 max-w-6xl">
+    <h2 class="text-2xl font-semibold mb-6" style="font-family:var(--font-heading);">Settings</h2>
+    <div class="grid gap-4">
+
+      <div id="c_admin" class="p-4 rounded-xl border" style="background:var(--c-surface); border-color:var(--c-border);">
+        <p class="font-semibold text-sm mb-1">c_admin</p>
+        <p class="text-xs" style="color:var(--c-muted);">card container</p>
+      </div>
+
+      <button id="btn_exp_proj" onclick="bridge.exportCSV('projects')"
+        class="px-4 py-2 rounded-lg text-sm font-medium text-white shadow hover:opacity-90 transition w-fit"
+        style="background:var(--c-primary);">btn_exp_proj</button>
+
+      <button id="btn_exp_task" onclick="bridge.exportCSV('tasks')"
+        class="px-4 py-2 rounded-lg text-sm font-medium text-white shadow hover:opacity-90 transition w-fit"
+        style="background:var(--c-accent);">btn_exp_task</button>
+
+      <button id="btn_wipe" onclick="bridge.toast('Clicked btn_wipe', 'info')"
+        class="px-4 py-2 rounded-lg text-sm font-medium text-white shadow hover:opacity-90 transition w-fit"
+        style="background:var(--c-danger);">btn_wipe</button>
+    </div>
+  </main>
+  <script src="/static/js/bridge.js"></script>
+</body>
+</html>

@@ -12,11 +12,16 @@ from agents.brain import ask_ai
 from tools.math_engine import solve_expression
 from tools.local_book_collector import collect_local_books
 from tools.latex_writer import generate_latex
+import re
 from tools.eng_tools import run_code_task, run_design_task, run_simulate_task
+from orders.session import OrderSession
+from orders.registry import REGISTRY
 
 console = Console()
 
 def main():
+    root = Path(__file__).resolve().parent
+    session = OrderSession(root)
     console.print(Panel.fit(
         "[bold cyan]Personal Engineering Assistant[/bold cyan]\n"
         "[white]Commands:\n"
@@ -78,6 +83,20 @@ def main():
         elif user_input.startswith("/cmd "):
             output = run_command(user_input[5:].strip())
             console.print(output)
+        elif re.match(r"^[A-Z][A-Za-z]*($|[{ ]|[0-9])", user_input):
+            try:
+                head = re.match(r"^[A-Z][A-Za-z]*", user_input).group(0)
+                if head not in REGISTRY:
+                    console.print(f"[red]E-LEX:[/red] unknown order '{head}'")
+                elif head == "Exit":
+                    console.print("[cyan]Goodbye![/cyan]")
+                    break
+                else:
+                    res = session.execute_line(user_input)
+                    if res:
+                        console.print(res)
+            except Exception as e:
+                console.print(f"[red]Order error:[/red] {e}")
         else:
             with console.status("[cyan]Thinking...[/cyan]"):
                 reply = ask_ai(user_input)

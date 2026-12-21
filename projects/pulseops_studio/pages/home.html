@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseOps Studio — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body class="min-h-screen flex" style="background:var(--c-bg); color:var(--c-text); font-family:var(--font-body);">
+  <aside class="w-56 p-4 border-r shrink-0" style="background:var(--c-surface); border-color:var(--c-border);">
+    <h1 class="text-lg font-bold mb-6" style="color:var(--c-primary); font-family:var(--font-heading);">PulseOps Studio</h1>
+    <nav class="space-y-1">
+        <a href="/pages/home.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Home</a>
+        <a href="/pages/projects.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Projects</a>
+        <a href="/pages/tasks.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Tasks</a>
+        <a href="/pages/settings.html" class="block px-3 py-2 rounded-lg text-sm hover:opacity-80 transition" style="color: var(--c-text)">Settings</a>
+    </nav>
+    <div class="mt-8 pt-4 border-t text-xs" style="border-color:var(--c-border); color:var(--c-muted);">
+      <a href="/docs" class="underline">API Docs (/docs)</a>
+    </div>
+  </aside>
+  <main class="flex-1 p-8 max-w-6xl">
+    <h2 class="text-2xl font-semibold mb-6" style="font-family:var(--font-heading);">Home</h2>
+    <div class="grid gap-4">
+
+      <div class="p-5 rounded-xl border shadow-sm" style="background:var(--c-surface); border-color:var(--c-border);">
+        <p class="text-xs uppercase tracking-wider mb-1" style="color:var(--c-muted);">k_clients</p>
+        <p id="kpi_k_clients" data-table="clients" class="text-3xl font-bold" style="color:var(--c-primary);">--</p>
+      </div>
+
+      <div class="p-5 rounded-xl border shadow-sm" style="background:var(--c-surface); border-color:var(--c-border);">
+        <p class="text-xs uppercase tracking-wider mb-1" style="color:var(--c-muted);">k_projects</p>
+        <p id="kpi_k_projects" data-table="projects" class="text-3xl font-bold" style="color:var(--c-primary);">--</p>
+      </div>
+
+      <div class="p-5 rounded-xl border shadow-sm" style="background:var(--c-surface); border-color:var(--c-border);">
+        <p class="text-xs uppercase tracking-wider mb-1" style="color:var(--c-muted);">k_budget</p>
+        <p id="kpi_k_budget" data-table="projects" class="text-3xl font-bold" style="color:var(--c-primary);">--</p>
+      </div>
+
+      <div class="p-4 rounded-xl border shadow-sm" style="background:var(--c-surface); border-color:var(--c-border);">
+        <h3 class="font-semibold text-sm mb-3">ch_budget</h3>
+        <canvas id="ch_ch_budget" data-table="projects" data-type="bar" height="140"></canvas>
+      </div>
+
+      <div class="p-4 rounded-xl border shadow-sm" style="background:var(--c-surface); border-color:var(--c-border);">
+        <h3 class="font-semibold text-sm mb-3">ch_prio</h3>
+        <canvas id="ch_ch_prio" data-table="tasks" data-type="doughnut" height="140"></canvas>
+      </div>
+
+      <div class="rounded-xl border overflow-hidden shadow-sm" style="background:var(--c-surface); border-color:var(--c-border);">
+        <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color:var(--c-border);">
+          <h3 class="font-semibold text-sm">t_recent</h3>
+          <span class="text-xs px-2 py-0.5 rounded" style="background:var(--c-bg); color:var(--c-muted);">tasks</span>
+        </div>
+        <div id="tbl_t_recent" data-table="tasks" class="overflow-x-auto p-3 text-sm" style="color:var(--c-muted);">
+          Loading tasks...
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/static/js/bridge.js"></script>
+</body>
+</html>

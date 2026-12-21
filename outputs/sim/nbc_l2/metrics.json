@@ -1,0 +1,85 @@
+{
+  "Q1_coupling": {
+    "mult": {
+      "J": 0.0019939414676865682,
+      "ITAE": 0.17100726742296612,
+      "effort": 278.88629492582,
+      "OS_pct": 0.339752962329376,
+      "dist_peak": 0.12673815114951736,
+      "t_s": 0.14250000000000002,
+      "failed": false,
+      "wfix_max_drift": 0.0
+    },
+    "add": {
+      "J": 0.0019921792069865826,
+      "ITAE": 0.17062560650754516,
+      "effort": 278.72833406838413,
+      "OS_pct": 0.008447126680533046,
+      "dist_peak": 0.11737840315194603,
+      "t_s": 0.14250000000000002,
+      "failed": false,
+      "wfix_max_drift": 0.0
+    }
+  },
+  "Q2_sigma1_eta1": {
+    "linear_eta1e-05": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.008637461651928715,
+      "std_J": 0.006408521530043913,
+      "mean_t_s": 0.81844
+    },
+    "linear_eta1e-04": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.008596650091073995,
+      "std_J": 0.006370484789016458,
+      "mean_t_s": 0.8087199999999999
+    },
+    "linear_eta1e-03": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.00855061779189906,
+      "std_J": 0.006287616580376118,
+      "mean_t_s": 0.82713
+    },
+    "tanh_eta1e-05": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.008111346747871302,
+      "std_J": 0.006222363832174637,
+      "mean_t_s": 0.80554
+    },
+    "tanh_eta1e-04": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.008111205273717982,
+      "std_J": 0.006222122519250025,
+      "mean_t_s": 0.80554
+    },
+    "tanh_eta1e-03": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.008152786128798294,
+      "std_J": 0.006283830871673988,
+      "mean_t_s": 0.80253
+    },
+    "exp_eta1e-05": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.00950316073367585,
+      "std_J": 0.005925545109347145,
+      "mean_t_s": 0.89759
+    },
+    "exp_eta1e-04": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.00962327313408839,
+      "std_J": 0.0062037321327568385,
+      "mean_t_s": 0.90334
+    },
+    "exp_eta1e-03": {
+      "success_rate_pct": 100.0,
+      "mean_J": 0.009613669954741794,
+      "std_J": 0.006132329117489043,
+      "mean_t_s": 0.85638
+    }
+  },
+  "Q3_verification": {
+    "W_fix_frozen_strictly": true,
+    "assert_passed": true,
+    "note": "max|W_fix[k] - W_fix[0]| == 0.0 across every nominal and Monte-Carlo run"
+  }
+}

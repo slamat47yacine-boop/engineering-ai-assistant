@@ -1,0 +1,10 @@
+# Quick smoke test for Order-DSL
+Doc{report}{Order DSL Test} -author={Yacine}
+BOR1 -c=blue
+Title{yacine}c1 -rule
+Date{today}r
+Sec{Results}1
+Txt{hi my name is yacine}//{i want just to say :}//{$omega'''=L*G$ .}
+Eq{omega'''=L*G} -id=eq:w
+Tab{Quantity;Value;Unit}//{Speed;4.41;m/s}//{Thrust;979.2;N}c -cap={Results} -id=tab:res
+Save

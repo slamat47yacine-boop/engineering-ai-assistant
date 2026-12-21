@@ -1,0 +1,167 @@
+# ============================================================================
+# MRLL (Mid-Road Language Larp) Showcase — PulseOps Studio
+# Multi-page Client & Project Operations SaaS (web + FastAPI + SQLite)
+# ============================================================================
+
+/code web dev
+project "PulseOps Studio"
+out ~/ai-system/projects/pulseops_studio
+stack html, css, js, tailwind, chartjs, fastapi, sqlite
+port 8001
+use template 1
+
+state global active_filter text = "all"
+
+# ------------------------------------------------------------------ database
+define DB
+  table clients
+    col id int pk auto
+    col name text not null unique
+    col company text not null
+    col email text not null
+  end
+
+  table projects
+    col id int pk auto
+    col name text not null
+    col client_id int not null fk clients.id on delete cascade
+    col budget float not null default 0
+    col status text not null default "active"
+    col created_at datetime default now
+  end
+
+  table tasks
+    col id int pk auto
+    col title text not null
+    col project_id int not null fk projects.id on delete cascade
+    col priority text not null default "medium"
+    col done bool default false
+    col due_date datetime default now
+  end
+
+  seed clients
+    row name="Amira Benali", company="Sahara Cloud", email="amira@saharacloud.dz"
+    row name="Lucas Meyer", company="Nordic Grid", email="lucas@nordicgrid.io"
+    row name="Youssef Khelil", company="Atlas Robotics", email="youssef@atlasbot.com"
+  end
+
+  seed projects
+    row name="Telemetry Dashboard", client_id=1, budget=12500, status="active"
+    row name="Inverter Firmware UI", client_id=2, budget=18000, status="active"
+    row name="Fleet Diagnostics", client_id=3, budget=9200, status="review"
+  end
+
+  seed tasks
+    gen 25 title=choice("Design API schema","Wire Auth flow","Tune Chart.js","QA Dark mode","Deploy staging"),
+           project_id=choice(1,2,3), priority=choice("low","medium","high"),
+           done=choice(true,false), due_date=now_minus(14d, 0d)
+  end
+end
+
+# -------------------------------------------------------------- shared chrome
+shared
+  define navbar {tb} in=topbar, "PulseOps Studio", icon=cpu, shadow
+  define toggle {tg_theme} in={tb}, r, accent, "Dark"
+  define sidebar {sb} in=sidebar, w=220:
+    nav home     "Overview"  icon=home
+    nav projects "Projects"  icon=list
+    nav tasks    "Tasks"     icon=check
+    nav settings "Settings"  icon=cog
+  end
+  interact {tg_theme} with theme toggle
+end
+
+# ------------------------------------------------------------------ overview
+page home route=/ title="Overview"
+  define kpi {k_clients} in=main, r1c1, "Active Clients", icon=user, fmt=int,
+         primary, round, shadow, bind=DB.clients.agg(count=*)
+  define kpi {k_projects} in=main, r1c2, "Open Projects", icon=database, fmt=int,
+         accent, round, shadow, bind=DB.projects.agg(count=*)
+  define kpi {k_budget} in=main, r1c3, "Total Pipeline", icon=wallet, fmt=money,
+         success, round, shadow, bind=DB.projects.agg(sum=budget)
+
+  define chart {ch_budget} in=main, r2c1, span=2x1, type=bar, "Budget by Project",
+         height=260, round, shadow,
+         bind=DB.projects.select(cols=[name, budget], order="budget desc")
+  define chart {ch_prio} in=main, r2c3, type=doughnut, "Tasks by Priority",
+         height=260, legend, round, shadow,
+         bind=DB.tasks.agg(count=*, by=priority)
+
+  define table {t_recent} in=main, r3c1, span=3x1, "Recent Tasks", round, shadow,
+         bind=DB.tasks.select(order="due_date desc", limit=6):
+    col title "Task"
+    col project_id.name "Project"
+    col priority "Priority"
+    col due_date "Due" fmt=date
+  end
+
+  interact page home on timer(30s) with refresh all
+end
+
+# ------------------------------------------------------------------ projects
+page projects route=/projects title="Projects"
+  define input {in_proj_search} in=main, r1c1, span=2x1, placeholder="Search projects...",
+         icon=search, w=full
+  define button {btn_new_proj} in=main, r1c3, r, primary, round, shadow, "New Project",
+         icon=plus
+
+  define table {t_projects} in=main, r2c1, span=3x1, round, shadow, page=10,
+         bind=DB.projects.select(order="created_at desc"):
+    col name "Project" sortable
+    col client_id.name "Client"
+    col budget "Budget" fmt=money sortable
+    col status "Status"
+    action delete icon=trash danger
+  end
+
+  define modal {m_proj} c, w=480, "Create Project":
+    define form {f_proj} w=full:
+      define input {in_pname} field=name, required, placeholder="Project name", w=full
+      define select {sel_client} field=client_id, "Client", required,
+             bind=DB.clients.select, label=name, value=id, w=full
+      define input {in_budget} field=budget, type=number, required, placeholder="10000", w=full
+      define button {btn_save_proj} r, blue, round, shadow, "Save Project", icon=save, type=submit
+      define button {btn_cancel_proj} l, ghost, round, "Cancel"
+    end
+  end
+
+  interact {btn_new_proj} with open {m_proj}
+  interact {btn_cancel_proj} with close {m_proj}, reset {f_proj}
+  interact {in_proj_search} on input(300ms) with filter {t_projects} name contains {in_proj_search}
+  interact {f_proj} on submit with DB.projects.insert(form={f_proj}) then
+        close {m_proj}, reset {f_proj}, refresh {t_projects},
+        toast "Project created" success
+        else toast "Save failed: {{ $error.msg }}" danger
+  interact {t_projects} on action(delete) with confirm "Delete this project?" then
+        DB.projects.delete(id=row.id) then refresh {t_projects}, toast "Deleted" warn
+end
+
+# --------------------------------------------------------------------- tasks
+page tasks route=/tasks title="Tasks"
+  define button {btn_new_task} in=main, r1c1, primary, round, shadow, "Add Task", icon=plus
+  define table {t_tasks} in=main, r2c1, span=3x1, round, shadow, page=15,
+         bind=DB.tasks.select(order="due_date desc"):
+    col title "Task" sortable
+    col project_id.name "Project"
+    col priority "Priority" sortable
+    col done "Done" fmt=bool
+    action delete icon=trash danger
+  end
+
+  interact {t_tasks} on action(delete) with confirm "Remove task?" then
+        DB.tasks.delete(id=row.id) then refresh {t_tasks}, toast "Task removed" warn
+end
+
+# ------------------------------------------------------------------ settings
+page settings route=/settings title="Settings"
+  define card {c_admin} in=main, r1c1, span=2x1, "Data & Export", round, shadow:
+    define button {btn_exp_proj} primary, round, "Export Projects CSV", icon=download
+    define button {btn_exp_task} accent, round, "Export Tasks CSV", icon=download
+    define button {btn_wipe} danger, outline, round, "Purge All Tasks", icon=trash
+  end
+
+  interact {btn_exp_proj} with export csv DB.projects
+  interact {btn_exp_task} with export csv DB.tasks
+  interact {btn_wipe} with confirm "Purge every task?" then
+        DB.tasks.delete(all=true) then toast "All tasks purged" warn
+end
